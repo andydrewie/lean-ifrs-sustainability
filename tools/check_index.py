@@ -20,10 +20,9 @@ SOURCE_PARAGRAPHS = {
 
 
 def check_index():
-    documents = [ROOT / "README.md", ROOT / "NOTICE.md", ROOT / "examples/scope3/README.md",
-                 ROOT / "examples/scope3/evidence.md", ROOT / "examples/scope3/sample-output.md"]
-    if (ROOT / "SOURCES.md").is_file():
-        documents.append(ROOT / "SOURCES.md")
+    documents = sorted(ROOT.glob("*.md"))
+    for folder in ("examples", "media", "study"):
+        documents.extend(sorted((ROOT / folder).rglob("*.md")))
     template = (ROOT / TEMPLATE).read_text(encoding="utf-8")
     errors = []
     links = set()

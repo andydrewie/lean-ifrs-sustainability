@@ -268,9 +268,11 @@ def render(*, standalone=False, release_tag=RELEASE_TAG):
     paired = link("examples/scope3/README.md", "Compare the two reports", style="utility")
     template = link(".github/ISSUE_TEMPLATE/source-review.md", "Review template")
     coverage = link("COVERAGE.md", "Full source map")
-    video_name = "scope3-review.mp4"
+    video_name = "scope3-narrated.mp4"
     poster_name = "scope3-review-poster.png"
-    transcript = link("media/scope3-review-transcript.md", "Read the transcript")
+    captions = embedded_media("scope3-narrated.vtt", "text/vtt;charset=utf-8")
+    transcript = link("media/scope3-narrated-transcript.md", "Read the narrated transcript")
+    silent = link("media/scope3-review.mp4", "Silent MP4 on GitHub" if standalone else "Silent MP4")
     if standalone:
         poster = embedded_media(poster_name, "image/png")
         video = embedded_media(video_name, "video/mp4")
@@ -321,9 +323,10 @@ def render(*, standalone=False, release_tag=RELEASE_TAG):
 <div class="case-actions">{brief} {paired}</div>
 <ul class="source-list">{sources}</ul></section>
 <section class="card film" id="film"><h2 class="film-title">Watch the case</h2>
-<video preload="none" controls playsinline aria-label="Scope 3 review film, 36 seconds, silent with on-screen captions" poster="{poster}" {player_paths}>
-<source src="{video}" type="video/mp4"></video>
-<div class="utility">{transcript} · {watch}</div></section>
+<video preload="none" controls playsinline aria-label="Narrated Scope 3 review film with English captions" poster="{poster}" {player_paths}>
+<source src="{video}" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="{captions}"></video>
+<div class="utility">{transcript} · {watch} · {silent}</div></section>
 <section class="card"><h2 class="film-title">Record a reading</h2><p>Independent practitioner review is pending. Record the edition, paragraph and facts behind your conclusion.</p>{template}</section></aside></div></main>
 <footer class="footer wrap">{readme} · {coverage} · <a href="{repository_href}">GitHub repository</a></footer>
 <script>{SCRIPT}</script></body></html>

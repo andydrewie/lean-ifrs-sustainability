@@ -29,4 +29,5 @@ jobs:
       - name: Package the paragraph explorer and film
         run: |
           python3 tools/explorer.py --release-tag "$RELEASE_TAG" --standalone "$RUNNER_TEMP/ifrs-s1-s2-explorer.html"
-          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/ifrs-s1-s2-explorer.html" media/scope3-review.mp4 --clobber
+          gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/ifrs-s1-s2-explorer.html" media/scope3-review.mp4 \
+            media/scope3-narrated.mp4 media/scope3-narrated.mp3 media/scope3-narrated.vtt --clobber
