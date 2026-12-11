@@ -11,8 +11,12 @@ import tempfile
 import zlib
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+from reasoning import chart as reasoning_chart
+
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = (
+    Path("visuals/reasoning.svg"),
     Path("visuals/coverage.svg"),
     Path("visuals/landscape.svg"),
     Path("study/lean-us-law/evidence.svg"),
@@ -76,6 +80,13 @@ def main():
         path = ROOT / relative
         png = path.with_suffix(".png")
         try:
+            if relative == Path("visuals/reasoning.svg"):
+                expected = reasoning_chart().encode("utf-8")
+                existing = path.read_bytes() if path.exists() else None
+                if expected != existing:
+                    if args.check:
+                        raise ValueError("reasoning SVG differs from the checked matrix; run python3 tools/render_figures.py")
+                    path.write_bytes(expected)
             source = path.read_bytes()
             if args.check:
                 check(source, png.read_bytes())

@@ -2,6 +2,8 @@
 
 [Watch the narrated film, 38 seconds](scope3-narrated.mp4) · [Listen to the narration](scope3-narrated.mp3) · [Download timed captions](scope3-narrated.vtt)
 
+**Recording context.** This 11 December 2026 recording explains the two report columns under the worked case’s assumptions. The current investigation also tests changes to the election history. [Investigation register](../examples/scope3/investigation.md)
+
 ### Spoken transcript
 
 In its first report, a manufacturer used relief to omit its 2025 Scope 3 emissions. Now open its 2026 report. The same 2025 figure has moved from the current column to the comparative column.

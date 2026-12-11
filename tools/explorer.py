@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "index.html"
 REPO = "https://github.com/andydrewie/lean-ifrs-sustainability"
 RAW = "https://raw.githubusercontent.com/andydrewie/lean-ifrs-sustainability/main"
-RELEASE_TAG = "public-pilot-1"
+RELEASE_TAG = "public-pilot-2"
 
 # Additional search terms for individual addresses used in the public brief.
 FOCUS = {
@@ -265,7 +265,7 @@ def render(*, standalone=False, release_tag=RELEASE_TAG):
     link = partial(project_link, standalone=standalone, release_tag=release_tag)
     readme = link("README.md", "Project overview")
     brief = link("examples/scope3/evidence.md", "Read the case evidence", "#scope3-case", "primary")
-    paired = link("examples/scope3/README.md", "Compare the two reports", style="utility")
+    paired = link("examples/scope3/investigation.md", "Inspect the model and counterexamples", style="utility")
     template = link(".github/ISSUE_TEMPLATE/source-review.md", "Review template")
     coverage = link("COVERAGE.md", "Full source map")
     video_name = "scope3-narrated.mp4"
@@ -319,7 +319,7 @@ def render(*, standalone=False, release_tag=RELEASE_TAG):
 <div class="groups">{source_groups()}</div></section>
 <aside class="side" aria-label="Worked example and film"><section class="card case" id="example">
 <p class="eyebrow">Worked Example 01</p><h2 class="case-title">Scope 3 across two reporting years</h2>
-<p>The manufacturer used first-year Scope 3 relief in 2025. Under the project’s reading, it can omit the 2025 comparative in 2026 if it continues that relief. Its material 2026 current amount is required. Independent practitioner review is pending.</p>
+<p>The manufacturer used first-year Scope 3 relief in 2025. Under the project’s reading, it can omit the 2025 comparative in 2026 if it continues that relief. Its material 2026 current amount is required. The model derives the two disclosure duties from the report facts and the election history.</p>
 <div class="case-actions">{brief} {paired}</div>
 <ul class="source-list">{sources}</ul></section>
 <section class="card film" id="film"><h2 class="film-title">Watch the case</h2>

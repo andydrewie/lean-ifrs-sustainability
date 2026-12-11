@@ -6,7 +6,7 @@ title: "[Review 01] "
 
 ## Finding
 
-Reference case: Worked Example 01, full implementation audit `v0.2.1` at `08727d343bc466c44232ed7091e6a31646ab56e9`. Record the public index commit or permalink you consulted and indicate whether you inspected the implementation.
+Worked Example 01 concerns one material Scope 3 amount in two annual reports. Record the public commit and investigation record you checked. [Investigation register](https://github.com/andydrewie/lean-ifrs-sustainability/blob/main/examples/scope3/investigation.md)
 
 **Question or proposed correction**  
 [Summarize in one sentence.]
@@ -32,8 +32,9 @@ Reference case: Worked Example 01, full implementation audit `v0.2.1` at `08727d
 **Alternative reading or missing evidence**  
 [Give the strongest alternative you found or a factual change that would affect the conclusion. Identify what would resolve it.]
 
-**Optional implementation check for reviewers with authorized access**  
-[If performed, record the exact commit, the check performed and its observed result. Keep any restricted source or output within its authorized location.]
+**Public implementation check**
+
+[Record the rule or theorem, scenario arguments, observed output, and one changed fact. If an individual report failed, name the duty it failed. If you propose that the duties themselves conflict, identify the admissible presentations and explain why no witness exists.]
 
 ## Resolution requested
 

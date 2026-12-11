@@ -2,6 +2,8 @@
 
 One company's 2025 emissions appear in two different places when a reviewer looks across two annual reports. The film asks which of two proposed 2026 reports a reviewer could support. The two reports differ in exactly one choice. [Watch the silent film, 36 seconds](scope3-review.mp4) · [Play the full animation as a GIF](scope3-review.gif) · [View the poster](scope3-review-poster.png)
 
+**Recording context.** The original film was published on 11 December 2026. Its final card describes the public checker at that revision. The current investigation derives duties from the report facts and the stated reading of the elections. The captions below preserve the film as shown. [Original release commit](https://github.com/andydrewie/lean-ifrs-sustainability/commit/4d996f14b7cc0045baea4b4bf4ae8820627a257d) · [Current investigation](../examples/scope3/investigation.md)
+
 | Time | Picture and on-screen captions |
 | --- | --- |
 | 00:00–00:05.5 | An amber ticket marked **2025** sits in the current-figure column of a fictional manufacturer's 2025 report. The amount was omitted. “The company first applies S1 and S2 in 2025.” “It uses first-year relief for its material Scope 3 amount.” |
@@ -17,7 +19,7 @@ Assume the same reporting entity in both calendar years. The company used the S2
 
 1. Identify the current Scope 3 metric and the general comparative provision. [June 2023 IFRS S2 29(a)(i)(3)](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_29__IFRS-S2_29_a_i_3) · [June 2023 IFRS S1 70](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_70)
 2. Read the first-year election and the later comparative provision together. Which applies to each emissions year in the 2026 report? [June 2023 IFRS S2 C4(b)](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C4) · [June 2023 IFRS S2 C5](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C5)
-3. Record your conclusion for each candidate and cite the premise or paragraph that explains any difference. The public Lean proof checks the general method for comparing two supplied tests. The interpretation of the reporting requirements is open for independent review. [Finding template](../.github/ISSUE_TEMPLATE/source-review.md) · [Public generic proof](../ReviewLogic.lean)
+3. Record your conclusion for each candidate and cite the premise or paragraph that explains any difference. Use the investigation to compare the model’s inputs and outputs with your own reading. Independent practitioner review remains open. [Finding template](../.github/ISSUE_TEMPLATE/source-review.md) · [Investigation register](../examples/scope3/investigation.md)
 
 ## Reproduce the film
 

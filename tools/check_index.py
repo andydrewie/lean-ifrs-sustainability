@@ -39,6 +39,13 @@ def check_index():
                 local_targets.add(target)
                 if not target.exists():
                     errors.append(f"{path.relative_to(ROOT)} has a missing local link target: {link}")
+        for label, file, line in re.findall(r"\[`([\w.]+)`\]\(([^)]+\.lean)#L(\d+)\)", text):
+            source = path.parent / file
+            if source.is_file():
+                lines = source.read_text(encoding="utf-8").splitlines()
+                declaration = rf"(?:private )?(?:theorem|def|inductive|structure) {re.escape(label)}\b"
+                if not 1 <= int(line) <= len(lines) or not re.match(declaration, lines[int(line) - 1]):
+                    errors.append(f"{path.relative_to(ROOT)}: update the Lean declaration link for {label}")
     brief = "\n".join(texts)
     for document, fragments in SOURCE_PARAGRAPHS.items():
         for fragment in fragments:

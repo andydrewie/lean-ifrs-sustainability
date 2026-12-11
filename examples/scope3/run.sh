@@ -5,4 +5,7 @@ cd "$(dirname "$0")/../.."
 compiled=$(mktemp -d)
 trap 'rm -rf "$compiled"' EXIT
 lean -o "$compiled/ReviewLogic.olean" ReviewLogic.lean
-LEAN_PATH="$compiled" lean --run examples/scope3/PairedReports.lean "$@"
+cd examples/scope3
+export LEAN_PATH="$compiled"
+lean -o "$compiled/PairedReports.olean" PairedReports.lean
+lean --run Run.lean "$@"

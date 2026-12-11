@@ -1,25 +1,51 @@
-# Two choices for the 2026 report
+# Reproduce the Scope 3 investigation
 
-**Project reading, pending independent review.** The manufacturer used C4(b) in 2025 and continues that relief for the corresponding comparative. Its 2026 Scope 3 amount is material. **Y2-PAIR-A** discloses that current amount and omits the 2025 comparative. A meets both tests under the project reading. **Y2-PAIR-B** also omits the 2026 amount. That omission fails the current-period test. Its omission of the comparative remains permitted under the same C5 election. [Evidence and assumptions](./evidence.md) · [Checked table](sample-output.md)
+The unit of analysis is one manufacturer’s aggregate Scope 3 amount. The same 2025 emissions figure was current in its 2025 report and becomes comparative in 2026. The distinction determines which transition provision applies. [Investigation records](investigation.md) · [Paragraph-by-paragraph evidence](evidence.md)
 
-**Read the sources first.** Trace your current-figure judgment to the metric and the first-application conditions. Trace your comparative judgment to the comparative requirement, the 2025 election and the treatment of the corresponding 2025 figure in 2026. Record the two judgments and any missing fact separately. An unresolved judgment can remain open in the issue template until there is enough evidence to select yes or no. [S2 29(a)(i)(3)](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_29__IFRS-S2_29_a_i_3) · [S2 C4](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C4) · [S2 C5](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C5) · [S1 70](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_70) · [Finding template](../../.github/ISSUE_TEMPLATE/source-review.md)
+## Change a reporting fact
 
-## Run the comparison
-
-Use the repository’s pinned Lean version. From the repository root, run the default example.
+Use the version in [lean-toolchain](../../lean-toolchain). From the repository root:
 
 ```sh
 sh examples/scope3/run.sh
+sh examples/scope3/run.sh --used-relief no
+sh examples/scope3/run.sh --used-relief unknown
+sh examples/scope3/run.sh --continue-relief no
+sh examples/scope3/run.sh --search --used-relief unknown
+sh examples/scope3/run.sh --matrix
 ```
 
-The default computes all four verdicts from two editorial inputs for this fact pattern: the current amount must be present, and the comparative may be omitted. To try a **hypothetical alternative**, supply four arguments in the order **A current, A comparative, B current, B comparative**. For example, four yes values make both rows pass. The program labels a custom run as reviewer-supplied.
+Compare the row that shows the 2026 current amount and omits the 2025 comparative. The default passes. Changing only actual first-year use to `no` makes that same row fail the comparative duty. Setting use to `unknown` leaves that omission unresolved. Showing both still works under either relief history. [Published baseline output](sample-output.md) · [Scenario matrix](scenario-matrix.tsv)
 
-```sh
-sh examples/scope3/run.sh yes yes yes yes
-```
+## What the definitions do
 
-## What the proof establishes
+| In the [public Lean source](PairedReports.lean) | Question answered |
+| --- | --- |
+| [`Context`](PairedReports.lean#L13) and [`Presentation`](PairedReports.lean#L40) | Which periods, adoption events, elections and judgments are given? Which of the two amounts does the report show? |
+| [`applicableEdition`](PairedReports.lean#L90) | Selects the June 2023 baseline, early-applied amendments, mandatory amendments or an unresolved election. Both the evaluator and the printed edition use this selection. |
+| [`scopeFinding`](PairedReports.lean#L97) | Are the calendar years coherent? Which edition applies on this annual start and adoption history? Are measurement practicability and other exceptions within the researched case? An unknown adoption decision leaves scope unsettled. Early or mandatory application of the amended edition calls for separate review. |
+| [`currentFinding`](PairedReports.lean#L119) | Does materiality and actual first-year use allow omission of the current amount under the project’s reading of S2.29 and C4(b)? |
+| [`comparativeFinding`](PairedReports.lean#L131) | Is the information pre-adoption under C3? Is there a disclosed current amount under S1.70? Is the comparative material, for the first-application year, and eligible for continued relief under C5? |
+| [`assess`](PairedReports.lean#L152), [`Finding.action`](PairedReports.lean#L70), [`outcome`](PairedReports.lean#L157) | What applies to each field, which source or missing fact explains it, and does the proposed action pass, fail, remain unresolved or fall outside the model? |
+| [`presentations_exhaustive`](PairedReports.lean#L167) | Do the listed pairs cover all ways to show or omit these two amounts? |
 
-`only_current_changes` checks the fixed report facts. `project_all_presentations` covers all four combinations of current and comparative presence. Under the stated treatments, both combinations with the current amount pass and both without it fail. `project_compatible_witnesses` exhibits a compatible presentation with the comparative and another without it. `project_reading_inputs` pins the four derived verdicts in the table individually, including the accepted comparative for B. `example_reversal` checks their combined effect. `reversal_iff` proves, for **any** reviewer inputs, exactly when A satisfies both tests and B fails at least one. `neither_choice_works_iff` applies exhaustive search over the two named choices. [Paired report definitions and proofs](PairedReports.lean) · [Generic search theorem](../../ReviewLogic.lean)
+The pilot fixes one reporting entity, calendar-year periods, an international as-issued basis and a manufacturer outside the financed-emissions case. A person supplies materiality, practicability, actual elections and evidence of other applicable relief. The program derives its decisions from those facts. The scope gate refers the whole case for further review when the selected edition or another relevant exception is outside the evaluator. Checking a presentation assumes the figures shown are valid. A first-year hypothetical can pass without establishing what the real entity elected in 2025; the next report needs separate evidence of actual use.
 
-For the default run, people supply the two field treatments from their reading of the cited paragraphs. Lean evaluates them on the disclosure facts. A custom run accepts alternative reviewer verdicts directly. The checks address these two amounts under the stated election and assumptions. A result of “yes” applies to the two tests for one choice. The separate restricted implementation at `v0.2.1` encodes reporting-specific predicates and has its own baseline and verification process. [Implementation baseline and scope](../../NOTICE.md)
+The ordinary runner prints the two original choices. Use `--all` for four, or `--help` for the edition, year, materiality, evidence and presentation options. The seven named contexts in the matrix use the same evaluator as a custom run.
+
+## What the kernel checked
+
+| Theorem | Proposition |
+| --- | --- |
+| [`first_year_used`](PairedReports.lean#L242) and [`first_year_not_used`](PairedReports.lean#L246) | The initial-year current treatment responds to actual C4(b) use. The pre-adoption comparative has its own C3 basis. |
+| [`continued_all_presentations`](PairedReports.lean#L221) and [`real_case_witness`](PairedReports.lean#L233) | For the baseline, showing current suffices and omitting current fails, for either value of the comparative flag. One witness shows only 2026. |
+| [`no_prior_use_all_presentations`](PairedReports.lean#L225), [`declined_all_presentations`](PairedReports.lean#L229) and [`alternative_witness`](PairedReports.lean#L238) | With no actual use, or with continuation declined, the only passing combination on these facts shows both. |
+| [`absence_of_trigger_is_separate_from_current_duty`](PairedReports.lean#L283) | Omitting current switches off the numeric comparative trigger while failing the separate current duty. |
+| [`unknown_use_omission`](PairedReports.lean#L251) and [`known_failure_survives_unknown`](PairedReports.lean#L267) | Missing prior-use evidence can leave an omission unresolved; a definite failure is decisive for that presentation. |
+| [`later_comparative_requires_own_basis`](PairedReports.lean#L270) and [`edition_controls`](PairedReports.lean#L274) | Changing the first-application year changes C5 eligibility; early adoption, unknown adoption and a mandatory amended period have distinct scope consequences. |
+
+**Can this model find a contradiction?** [`searchPresentations`](PairedReports.lean#L191) searches all four choices. It returns a witness when one exists, distinguishes missing evidence from an unsupported case, and reserves an all-fail result for definite failure of every choice. [`candidate_conflict_requires_all_fail`](PairedReports.lean#L199) proves that last condition. In this particular IFRS model [`both_shown_never_fails`](PairedReports.lean#L181) and [`no_candidate_conflict_in_presence_model`](PairedReports.lean#L210) establish an important limit: its rules can require or permit an amount, so showing both valid amounts can never be a definite failure of these presence checks. An unknown edition can still leave every choice unresolved.
+
+The domain is four presentations under one interpretation. A witness establishes compatibility for a given context. An unresolved case needs more evidence or another interpretation. A single failed presentation cannot show that all possible presentations fail. [Finite-search theorems](../../ReviewLogic.lean) · [Synthetic controls](../../tests/README.md)
+
+For the project’s previous worksheet and the separate research implementation, see the [distribution and verification history](../../NOTICE.md).

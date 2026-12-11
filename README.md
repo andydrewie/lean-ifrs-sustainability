@@ -1,41 +1,38 @@
 # IFRS S1 and S2 in Lean 4
 
-We use Lean 4 to test whether a company can meet IFRS S1 and S2 requirements together, and to distinguish exceptions and ambiguous readings from genuine contradictions.
-
-[Film and narration](#film) · [300-paragraph source map](COVERAGE.md) · [Standards landscape](LANDSCAPE.md)
-
-[![June 2023 coverage and first finding. S1 has 187 numbered paragraphs and S2 has 113. The 2026 current amount and the 2025 comparative have different treatments.](visuals/coverage.png)](examples/scope3/evidence.md)
+Can a company satisfy two reporting requirements at once? This project traces an apparent conflict from the official paragraphs to executable rules, then looks for a reporting choice that meets both.
 
 ## Worked Example 01 · Scope 3 transition relief
 
-**Disclose the material 2026 amount. The 2025 comparative may be omitted.** Our case is a calendar-year manufacturer that first applied S1/S2 in 2025, used Scope 3 relief that year and continues it for the comparative in its second report.
+**Finding: compatible.** A calendar-year manufacturer first applied S1/S2 in 2025, used Scope 3 relief and continues it for the comparative. In its second report it must show the material **2026 current amount** and may omit the **2025 comparative**. Showing both also works. Omitting 2026 fails the current duty.
 
-| Basis | Result |
-| --- | --- |
-| **Edition and period** | June 2023 baseline · year ending 31 December 2026 · evidence through **11 December 2026** · **no early adoption**. The December 2025 amendment becomes mandatory for periods beginning on or after 1 January 2027. |
-| **Why both duties can be met** | S2.29(a)(i)(3) governs current emissions. S1.70 and S2.C4(b)–C5 allow the prior-year relief to carry into the comparative. |
-| **What Lean checked** | All four presentations. Both that show 2026 pass. Both that omit it fail. The interpretation awaits independent practitioner review. |
+**Basis:** June 2023 issuance · year ending 31 December 2026 · sources reviewed through 11 December 2026 · no early adoption. The December 2025 amendments first become mandatory for periods starting on or after 1 January 2027. [Official paragraphs and edition comparison](examples/scope3/evidence.md)
 
-[Trace the official evidence](examples/scope3/evidence.md) · [Inspect the proof](examples/scope3/README.md) · [Challenge the finding](.github/ISSUE_TEMPLATE/source-review.md)
+[![Scope 3 decision. When the company shows 2026, S1.70 ordinarily calls for 2025. Continuing relief actually used for 2025 permits omission. Declining that relief makes omission fail. Missing election evidence leaves the omission unresolved.](visuals/reasoning.png)](examples/scope3/investigation.md)
 
-## Film
+**Change one fact.** Keep the same report and remove the prior use of relief. The program now requires the comparative. Set prior use to unknown and the same omission becomes unresolved. The facts and the paragraph reading are open to review; Lean checks the consequences across all four show/omit combinations.
 
-See the same 2025 figure change columns between reports.
+```sh
+sh examples/scope3/run.sh --used-relief no
+sh examples/scope3/run.sh --used-relief unknown
+```
 
-[![Animated 36-second film. The 2025 figure moves into the comparative column. Omitting the current 2026 figure fails the test.](media/scope3-review.gif)](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-1/scope3-narrated.mp4)
+[Investigation records and dispositions](examples/scope3/investigation.md) · [Definitions, proofs and reproduction](examples/scope3/README.md) · [Challenge the reading](.github/ISSUE_TEMPLATE/source-review.md)
 
-[Narrated film · MP4](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-1/scope3-narrated.mp4) · [Audio only · MP3](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-1/scope3-narrated.mp3) · [Transcript](media/scope3-narrated-transcript.md)
+## Coverage
 
-## How the standards fit together
+| Indexed | Formalized and checked | Independent interpretation reviews |
+| --- | --- | --- |
+| [300 numbered paragraphs and two glossaries](COVERAGE.md) | [Five operative provisions, two interactions, one worked question](examples/scope3/investigation.md). Both apparent tensions resolve on the stated facts. | 0 completed |
 
-[![One purchased lot contributes to an emissions inventory. The diagram compares potential uses in investor and impact reporting, local law and assurance.](visuals/landscape.png)](LANDSCAPE.md)
+Lean also proves [why these presence rules cannot produce a definite contradiction](examples/scope3/README.md#what-the-kernel-checked): showing both valid amounts never fails them. The model leaves the emissions estimate, narrative disclosures and whole-report compliance open. A [synthetic conflict and compatible control](tests/README.md) demonstrate what an exhaustive search can establish. The [lean-us-law benchmark](study/lean-us-law/README.md) follows the same question from date bounds to an impossibility proof.
 
-One supplier estimate of **12,500 kg CO₂e** becomes **12.5 t CO₂e** for a single purchase. Its uncertainty and boundary travel with it. Using that row as the company’s Scope 3 total fails the hand-off. [Try the inventory example](examples/inventory/README.md) · [Read the four-week research plan](LANDSCAPE.md#a-four-week-pilot)
+## Film and further research
 
-## Verify and extend
+[![Animated film showing the 2025 amount moving from the current column to the comparative column.](media/scope3-review.gif)](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-2/scope3-narrated.mp4)
 
-Run `make check` with [Lean 4.35.0](lean-toolchain) and Python 3 to verify the proofs, figures and inventory controls. [Source register](SOURCES.md) · [Amendment review](MONITOR.md) · [Review method](METHOD.md)
+[Narrated film · 38 seconds](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-2/scope3-narrated.mp4) · [Transcript](media/scope3-narrated-transcript.md) · [Download the paragraph explorer](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-2/ifrs-s1-s2-explorer.html)
 
-The project follows *lean-us-law* from source to finding to proof. Our [reference study](study/lean-us-law/README.md) traces a candidate its reviewers dismissed and rebuilds a README chart from pinned data.
+The [standards landscape](LANDSCAPE.md) distinguishes measurement, disclosure, local law and assurance. The [inventory example](examples/inventory/README.md) uses Python to validate a supplier data transfer. [Institutional responsibilities](RESEARCH.md) · [How saved source observations are monitored](MONITOR.md)
 
-[Download the searchable explorer](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-1/ifrs-s1-s2-explorer.html) · [Apache 2.0 license](LICENSE) · [Third-party rights](NOTICE.md)
+Run `make check` with [Lean 4.35.0](lean-toolchain) and Python 3. [Public and separate implementation scope](NOTICE.md) · [Apache 2.0](LICENSE)
