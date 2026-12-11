@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1085" viewBox="0 0 560 868" role="img" aria-labelledby="title description">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <title id="title">One purchased lot, two sustainability reporting questions</title>
+  <desc id="description">Read from top to bottom. Fictional manufacturer Alder Works buys component lot H from Briar Metals. The supplier’s 2026 estimate is 12,500 kilograms of carbon dioxide equivalent, already allocated to the purchased lot. The buyer can stage 12.5 tonnes as one contribution to its Scope 3 purchased-goods inventory. The same inventory can inform two decisions. ISSB reporting asks what climate risks and opportunities mean for the manufacturer’s prospects. GRI reporting asks which impacts the manufacturer has on the economy, environment and people and how significant they are. The project pilot covers the ISSB Scope 3 disclosure question. A shared batch total can exceed a buyer’s allocated share. Check the applicable legal instrument, entity and reporting year. In an assurance engagement, test the reported figure against evidence and suitable criteria.</desc>
+  <style>
+    text {font-family:Arial,Helvetica,sans-serif;fill:#172e43}
+    .bold {font-weight:700}
+    .body {font-size:19px}
+    .small {font-size:17px}
+    .title {font-size:24px;font-weight:700}
+    .line {fill:none;stroke:#607b86;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .light {fill:#fff}
+    .tint {fill:#c4ebe2}
+  </style>
+  <rect width="560" height="868" fill="#fff"/>
+  <text x="15" y="38" class="bold" font-size="29">One purchase, two reporting questions</text>
+
+  <g aria-label="Alder Works buys a component lot">
+    <rect x="12" y="60" width="536" height="105" rx="9" fill="#f4f7fb" stroke="#bacbd7"/>
+    <g transform="translate(30 76)" aria-hidden="true" stroke="#294a69" stroke-width="2.3" stroke-linejoin="round">
+      <path d="M7 2H49L62 15V72H7Z" fill="#fff"/>
+      <path d="M49 2V16H62" fill="#d6e5ef"/>
+      <path d="M15 23H46M15 30H40" fill="none"/>
+      <path d="M24 49l19-9 25 9-18 10Z" fill="#b3c8d4"/>
+      <path d="M24 49v15l26 10V59Z" fill="#92aebe"/>
+      <path d="M50 59l18-10v16L50 74Z" fill="#d6e5ef"/>
+    </g>
+    <text x="117" y="91" class="title">Alder Works buys component lot H</text>
+    <text x="117" y="122" class="body">Briar Metals estimates 12,500 kg CO₂e</text>
+    <text x="117" y="147" class="body">for this purchase in 2026.</text>
+  </g>
+  <path d="M280 166V189m-6-7 6 7 6-7" class="line"/>
+  <g aria-label="Prepare a purchased-goods inventory contribution">
+    <rect x="12" y="195" width="536" height="112" rx="9" fill="#e8f3f1" stroke="#9dbfb9"/>
+    <text x="28" y="229" class="title">Prepare the inventory entry</text>
+    <text x="532" y="228" text-anchor="end" class="body bold" fill="#185850">GHG Protocol</text>
+    <text x="28" y="261" class="body">12,500 kg CO₂e equals 12.5 tonnes CO₂e. This lot</text>
+    <text x="28" y="287" class="body">contributes to Scope 3, Category 1 (purchased goods).</text>
+  </g>
+  <path d="M280 308V325M145 343v-18h270v18m-276-7 6 7 6-7m258 0 6 7 6-7" class="line"/>
+
+  <g aria-label="ISSB investor reporting, the project pilot">
+    <rect x="12" y="350" width="263" height="194" rx="9" fill="#244b61"/>
+    <text x="28" y="381" class="title light">ISSB Standards</text>
+    <text x="28" y="409" class="small tint">Investor disclosures</text>
+    <text x="28" y="443" class="body light">Could carbon costs in the</text>
+    <text x="28" y="469" class="body light">supply chain affect the</text>
+    <text x="28" y="495" class="body light">maker’s future cash flows?</text>
+    <path d="M28 508h230" stroke="#739399"/>
+    <text x="28" y="532" class="small bold tint">Pilot · Scope 3 disclosure</text>
+  </g>
+  <g aria-label="GRI impact reporting, wider context">
+    <rect x="285" y="350" width="263" height="194" rx="9" fill="#f1f4f9" stroke="#b9c8d7"/>
+    <text x="300" y="381" class="title">GRI Standards</text>
+    <text x="300" y="409" class="small">Impact reporting</text>
+    <text x="300" y="443" class="body">How significant are the</text>
+    <text x="300" y="469" class="body">climate impacts of its</text>
+    <text x="300" y="495" class="body">metal purchases?</text>
+    <path d="M300 508h232" stroke="#bdcad2"/>
+    <text x="300" y="532" class="small">Wider reporting context</text>
+  </g>
+
+  <g aria-label="Check the boundary before comparing figures">
+    <rect x="12" y="561" width="536" height="65" rx="6" fill="#fff5d9"/>
+    <path d="M16 565v57" stroke="#bf8826" stroke-width="5"/>
+    <text x="28" y="587" class="body bold">Where a mismatch can arise</text>
+    <text x="28" y="613" class="body">A shared batch total can exceed the buyer’s allocated share.</text>
+  </g>
+
+  <g aria-label="Check local legal applicability">
+    <text x="14" y="665" class="title">Who has a legal duty to report?</text>
+    <text x="14" y="695" class="body">For an EU company, check the applicable law and ESRS,</text>
+    <text x="14" y="721" class="body">which entities it covers, and when its duties take effect.</text>
+  </g>
+  <path d="M14 743H546" stroke="#c4cfd6"/>
+  <g aria-label="An assurance practitioner tests evidence against applicable criteria">
+    <text x="14" y="780" class="title">What does an assurance practitioner check?</text>
+    <text x="14" y="811" class="body">Trace lot H to its purchase order, supplier estimate and</text>
+    <text x="14" y="837" class="body">allocation. Test that evidence against the agreed criteria.</text>
+  </g>
+</svg>

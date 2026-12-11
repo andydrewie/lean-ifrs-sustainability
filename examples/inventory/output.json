@@ -1,0 +1,31 @@
+{
+  "status": "staged_contribution",
+  "ledger_row": {
+    "reporting_entity": "Alder Works",
+    "organizational_boundary": "Alder Works FY2026 procurement perimeter v1",
+    "activity_boundary": "Cradle to supplier gate for this purchased lot",
+    "period_start": "2026-01-01",
+    "period_end": "2026-12-31",
+    "gwp_basis": "IPCC AR6, 100-year GWP",
+    "category": "1",
+    "aggregation": "category_contribution",
+    "emissions_basis": "gross",
+    "unit": "tCO2e",
+    "amount": "12.5",
+    "uncertainty": {
+      "lower": "10",
+      "upper": "15",
+      "interpretation": "Supplier's illustrative sensitivity range for the allocated lot, not a statistical confidence interval."
+    },
+    "lineage": {
+      "record_id": "AW-PUR-26-041",
+      "supplier_evidence": "Fictional Briar Metals estimate BM-17, revision 2, line 4",
+      "purchase_reference": "Fictional purchase order AW-841, lot H",
+      "allocation": "The supplier estimate covers the component lot sourced by Alder Works. The full lot is assigned to this purchase.",
+      "estimate_method": "Supplier product model for the purchased lot",
+      "source_amount": "12500",
+      "source_unit": "kgCO2e",
+      "operation": "kgCO2e / 1000 = tCO2e"
+    }
+  }
+}

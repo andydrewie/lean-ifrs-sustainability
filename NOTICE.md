@@ -1,7 +1,9 @@
 # Copyright and licensing
 
-Copyright 2026 Sustainability reporting review index contributors.
+Copyright 2026 lean-ifrs-sustainability contributors.
 
-The project’s original text, scenario, blank review form, reference index, software and build configuration in this public repository are licensed under the **Apache License, Version 2.0**. The original text and form in the downloadable reviewer brief carry the same license. Its attachments include the license and notices for third-party fonts. [License text](LICENSE)
+The project’s original public software, diagrams, film, scenario, review form, research notes and reference index use the Apache License, Version 2.0. The downloadable reviewer brief contains the applicable license and font notices. The film’s font notices and the reference study’s attribution accompany those materials. [License](LICENSE) · [Film font notices](media/FONT-NOTICES.txt) · [Reference study](study/lean-us-law/README.md)
 
-Linked IFRS and GHG Protocol materials remain subject to their publishers’ terms. The project license grants rights only in contributions that the contributors have authority to license. Citations identify their sources. The project is independent of the IFRS Foundation and GHG Protocol. The standard-specific Lean implementation and its derived outputs are held separately pending a determination of their public distribution terms. [IFRS Foundation terms](https://www.ifrs.org/legal/terms-and-conditions/) · [IFRS sustainability licensing](https://www.ifrs.org/products-and-services/sustainability-products-and-services/ifrs-sustainability-licensing/) · [GHG Protocol terms](https://ghgprotocol.org/terms-use)
+IFRS Foundation publications, GHG Protocol publications and other third-party sources remain under their publishers’ terms. The license applies only to rights contributors can grant. Official texts are linked at their publishers. This independent project has no endorsement from those organizations. [IFRS Foundation terms](https://www.ifrs.org/legal/terms-and-conditions/) · [Sustainability licensing](https://www.ifrs.org/products-and-services/sustainability-products-and-services/ifrs-sustainability-licensing/) · [GHG Protocol terms](https://ghgprotocol.org/terms-use)
+
+The public paired-report program evaluates project judgments for one stated fact pattern. A separate, more extensive research implementation and its derived outputs are held outside this distribution. Its reference revision for authorized reproducibility work is tag v0.2.1 at commit `08727d343bc466c44232ed7091e6a31646ab56e9`.

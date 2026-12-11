@@ -20,29 +20,42 @@ SOURCE_PARAGRAPHS = {
 
 
 def check_index():
-    brief = (ROOT / "README.md").read_text(encoding="utf-8")
+    documents = [ROOT / "README.md", ROOT / "NOTICE.md", ROOT / "examples/scope3/README.md",
+                 ROOT / "examples/scope3/evidence.md", ROOT / "examples/scope3/sample-output.md"]
+    if (ROOT / "SOURCES.md").is_file():
+        documents.append(ROOT / "SOURCES.md")
     template = (ROOT / TEMPLATE).read_text(encoding="utf-8")
     errors = []
-    links = set(re.findall(r"\]\(([^)\s]+)\)", brief))
+    links = set()
+    local_targets = set()
+    texts = []
+    for path in documents:
+        text = path.read_text(encoding="utf-8")
+        texts.append(text)
+        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+            links.add(link)
+            url = urlsplit(link)
+            if not url.scheme and not url.netloc and url.path:
+                target = (path.parent / unquote(url.path)).resolve()
+                local_targets.add(target)
+                if not target.exists():
+                    errors.append(f"{path.relative_to(ROOT)} has a missing local link target: {link}")
+    brief = "\n".join(texts)
     for document, fragments in SOURCE_PARAGRAPHS.items():
         for fragment in fragments:
             link = f"{ISSB}/{document}#{fragment}"
             if link not in links:
-                errors.append(f"README.md needs the paragraph link {link}")
+                errors.append(f"Review documents need the paragraph link {link}")
     for filename in (TEMPLATE, "COVERAGE.md", "LICENSE", "NOTICE.md"):
         if not (ROOT / filename).is_file():
             errors.append(f"Missing {filename}")
-    for link in sorted(links):
-        url = urlsplit(link)
-        if not url.scheme and not url.netloc and url.path and not (ROOT / unquote(url.path)).is_file():
-            errors.append(f"README.md has a missing local link target: {link}")
-    if TEMPLATE not in links:
-        errors.append("README.md needs a link to the independent review template")
+    if (ROOT / TEMPLATE) not in local_targets:
+        errors.append("Review documents need a link to the independent review template")
     if not re.search(rf"\b{BASELINE}\b", brief) or "v0.2.1" not in brief:
-        errors.append("README.md needs the full v0.2.1 implementation baseline identifier")
+        errors.append("Review documents need the full v0.2.1 implementation baseline identifier")
     for text in ("June 2023", "2025", "2026"):
         if text not in brief:
-            errors.append(f"README.md is missing the edition or reporting year {text}")
+            errors.append(f"Review documents are missing the edition or reporting year {text}")
     for report, emissions, role in ((2025, 2025, "Current"), (2025, 2024, "Comparative"),
                                     (2026, 2026, "Current"), (2026, 2025, "Comparative")):
         if not re.search(rf"^\|\s*{report}\s*\|\s*{emissions}\s*\|\s*{role}\s*\|", template, re.M | re.I):

@@ -1,46 +1,76 @@
-# Lean for sustainability reporting
+# lean-ifrs-sustainability
 
-This independent project studies how IFRS S1 and S2 requirements interact. The public index takes you from a map of both Standards to one reporting question. A reviewer can examine the official paragraphs, identify a missing premise and record a conclusion before seeing anyone else’s analysis. **Independent practitioner review is pending.**
+Use Lean 4 to check how IFRS S1 and S2 reporting requirements interact, when a reporting choice can satisfy them together, and where exceptions, ambiguities or contradictions arise. Start with a real reporting decision, follow it to the official paragraphs, then change one fact and see whether the answer holds.
 
-**Start here:** [Download the two-page fillable reviewer brief](reviewer-brief.pdf) · [Browse the S1/S2 paragraph map](COVERAGE.md) · [Open the finding template](.github/ISSUE_TEMPLATE/source-review.md)
+[Watch the 36-second film](#film) · [Read the worked finding](examples/scope3/evidence.md) · [Browse the paragraph map](COVERAGE.md) · [See how the standards fit together](LANDSCAPE.md)
 
-```mermaid
-flowchart LR
-    M["June 2023 S1 and S2 map"] --> P["Official paragraph"]
-    P --> Q["2026 report: current and comparative"]
-    Q --> R["Record your reading and one changed fact"]
-```
+[![How one purchased lot reaches an inventory, investor disclosure and impact reporting. The map also shows where local law and assurance enter.](visuals/landscape.png)](LANDSCAPE.md)
 
 ## Worked Example 01 · Scope 3 across two reporting years
 
-**A manufacturer used the Scope 3 transition relief in its first report. In its next report, how should it treat the current-year amount and the prior-year comparative?**
+**Can a manufacturer leave Scope 3 out of its second report because it used relief in its first?** Our reading is that the manufacturer must disclose its material **2026 current amount**. It may omit the **2025 comparative** if it continues the relief it actually used in 2025. Both requirements can be met in the same report. Independent practitioner review is open. [Evidence and official paragraphs](examples/scope3/evidence.md)
 
-The company has a 31 December year end. It first applies IFRS S1 and IFRS S2 for the year beginning 1 January 2025. Its second annual reporting period begins 1 January 2026. The reporting entity is the same in both periods.
-
-For this question, assume the Scope 3 amount is material, a measurement is practicable, and the entity can legally publish it. The manufacturer has no asset management, commercial banking or insurance activities. It used the election in S2 C4(b) for 2025 and seeks to continue that treatment for the corresponding comparative. No other relief or exception affects the amount. It uses the standards as issued by the ISSB, with no local modifications or early adoption of subsequent amendments. Assess the prospective 2026 report using publications available on **11 December 2026**.
-
-## Source route
-
-| Question to investigate | Official sources |
+| Basis for this result | Worked case |
 | --- | --- |
-| Which entity and reporting period does the disclosure cover? What role does materiality play? | June 2023 IFRS S1 [paragraph 20](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_20), [64](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_64), [17–18](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_17) and [B25](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_B25) |
-| Which metric is at issue? Where would you check how the amount was measured? | June 2023 IFRS S2 [paragraph 29(a)(i)(3)](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_29__IFRS-S2_29_a_i_3) and [guidance beginning at B38](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_B38) |
-| What is the starting point for comparative information? | June 2023 IFRS S1 [paragraph 70](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs1.html#IFRS-S1_70) |
-| How do initial application, the first-year election and later comparatives fit together? | June 2023 IFRS S2 [C1–C2](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C1), [C3](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C3), [C4(b)](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C4) and [C5](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2023/issued/issbs2.html#IFRS-S2_C5) |
-| Which edition applies to the year beginning 1 January 2026? | [December 2025 final amendments](https://www.ifrs.org/content/dam/ifrs/publications/amendments/english/2025/issb-2025-1-amendments-ifrs-s2.pdf), [amended S2 effective date, C1B](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/issued/issbs2.html#ISSB-S2-2025-1_C1B) and the [2026 required edition](https://www.ifrs.org/content/dam/ifrs/publications/html-standards-issb/english/2026/required/issbs2.html#IFRS-S2_C4) |
+| Edition and cutoff | June 2023 ISSB issuance baseline. Texts and amendments reviewed as of **11 December 2026**. |
+| Reporting period | Calendar-year manufacturer, same entity both years. First applies S1 and S2 in **2025**, uses S2.C4(b) that year, and prepares its **second report for 2026**. |
+| Adoption and facts | ISSB standards as issued. **No early application** of later amendments. The amount is material, can be estimated and may be disclosed. No other exception affects it. The entity has no asset management, commercial banking or insurance activities. |
+| Amendment | The December 2025 amendments changed C4(b), including its financed-emissions cross-reference. C1B sets mandatory application for periods beginning on or after **1 January 2027**. The original treatment governs this 2026 period. [Compare the issued and required editions](examples/scope3/evidence.md#which-edition-governs-the-2026-report) |
 
-## Record an independent finding
+| In the 2026 report | 2026 current | 2025 comparative | Result under the project reading |
+| --- | --- | --- | --- |
+| Choice A | Disclosed | Omitted | **Meets both tests.** S2.29(a)(i)(3) governs the current amount. S1.70 accommodates the S2.C5 permission for the comparative. |
+| Choice B | Omitted | Omitted | **Fails the current-period test.** The election for the comparative still applies. |
 
-**Compare two choices in the same 2026 report.** First, present the 2026 amount and omit the 2025 comparative. Then omit both amounts. Keep every other fact fixed. Does your conclusion change? Identify which paragraph, premise or interpretation explains the difference. Record the report year and emissions year separately. [File a finding on GitHub](https://github.com/andydrewie/lean-ifrs-sustainability/issues/new?template=source-review.md) · [Fillable brief](reviewer-brief.pdf)
+A reader supplies the interpretation of the paragraphs. Lean then evaluates each presentation against two field requirements. It checks all four combinations, including the option to present both amounts. Change the interpretation or the election history and the case needs to be checked again. [Checked table](examples/scope3/sample-output.md) · [Runnable example and theorems](examples/scope3/README.md) · [Challenge a premise](.github/ISSUE_TEMPLATE/source-review.md)
 
-The publisher links support a review of the reporting question and the edition dates. The separate implementation, its proofs and its outputs are held outside this index pending a distribution decision. For reviewers who already have authorized access, the implementation baseline is tag `v0.2.1`, commit `08727d343bc466c44232ed7091e6a31646ab56e9`. Compare `git rev-parse HEAD` in that checkout with the full identifier before following its verification instructions. Record any implementation check separately from your reading of the standards.
+## Film
 
-The IFRS Foundation publishes the authoritative material and its reuse terms. This index supplies original scenario facts, reviewer prompts and references. [IFRS Foundation website terms](https://www.ifrs.org/legal/terms-and-conditions/) · [Sustainability licensing and permissions](https://www.ifrs.org/products-and-services/sustainability-products-and-services/ifrs-sustainability-licensing/)
+The 2025 amount moves from the current column of the first report to the comparative column of the second. Watch what happens when only the **2026** amount is removed. The on-screen text carries the full story.
 
-## What is checked here?
+[![Animated film showing how the same 2025 Scope 3 amount changes role and why omitting the 2026 amount fails the case.](media/scope3-review.gif)](media/scope3-review.mp4)
 
-The public Lean checker takes a list of possible choices and two independently supplied tests. It checks whether a choice satisfies both. To rule out every possible choice, the list must be exhaustive. The public theorem verifies that general method. A reporting-specific conclusion also needs an interpretation that a practitioner can challenge. [Generic Lean checker and proof](ReviewLogic.lean)
+[Download the MP4](https://github.com/andydrewie/lean-ifrs-sustainability/raw/refs/heads/main/media/scope3-review.mp4) · [Read the illustrated film’s transcript and sources](media/scope3-review-transcript.md)
 
-Public CI runs `make check` on a clean checkout with the pinned Lean version. It compiles that generic proof and checks the source references, baseline identifier, review form and coverage map. The full Scope 3 Lean audit uses a separate checkout. [Public workflow](.github/workflows/review.yml) · [Next research question and source roles](RESEARCH.md)
+## Sources and coverage
 
-The public pack’s original content and tools use Apache License 2.0. [License](LICENSE) · [Attribution and scope](NOTICE.md)
+[![June 2023 source map of 187 numbered S1 paragraphs and 113 numbered S2 paragraphs. The worked example distinguishes a material 2026 amount from the 2025 comparative.](visuals/coverage.png)](COVERAGE.md)
+
+| Source | Coverage in this release | Reader’s route |
+| --- | --- | --- |
+| IFRS S1 · General Requirements for Disclosure of Sustainability-related Financial Information | 187 numbered paragraphs and the Appendix A glossary, June 2023 | [S1 topic and paragraph map](COVERAGE.md#ifrs-s1) |
+| IFRS S2 · Climate-related Disclosures | 113 numbered paragraphs and the Appendix A glossary, June 2023 | [S2 topic and paragraph map](COVERAGE.md#ifrs-s2) |
+| Later editions and amendments | Required and issued texts bearing on Worked Example 01 | [Source register](SOURCES.md) · [Amendment analysis](examples/scope3/evidence.md) |
+| GHG Protocol · inventory measurement | One fictional Category 1 purchase. Convert a source line from kg to tonnes and retain its boundary, allocation and uncertainty. | [Inventory hand-off and eight reasons to stop](examples/inventory/README.md) |
+
+The 300 numbered paragraphs are a navigation count. The public accounting finding covers one interaction. Download the searchable [paragraph explorer](https://github.com/andydrewie/lean-ifrs-sustainability/releases/download/public-pilot-1/ifrs-s1-s2-explorer.html) and open it in a browser, or open `docs/index.html` in a checkout.
+
+## From a suspected conflict to a finding
+
+This project follows the publication method of *lean-us-law*. The reader can move from the corpus to a candidate, inspect the source and review decision, then identify the exact claim the checker proves. The [reference study](study/lean-us-law/README.md) traces a suspected U.S. regulatory contradiction that reviewers dismissed and reproduces an upstream README chart from pinned data. [lean-us-law at the studied revision](https://github.com/lexifina/lean-us-law/tree/07d1dc154aefdea4e156a0fdb794ed8ac71d43cc)
+
+1. **Fix the facts and the authority.** Record the entity, jurisdiction, edition, reporting period, elections and source paragraphs. A standard setter can issue a standard before a jurisdiction requires its use. [Source register](SOURCES.md)
+2. **Make the reading challengeable.** Write down which choices a rule permits, the best competing reading and the evidence that would decide between them. A missing premise stays open. [Method and review record](METHOD.md)
+3. **Test the choices.** One jointly satisfying choice resolves an apparent conflict for that case. A contradiction finding requires applicable duties on the same facts and an exhaustive demonstration that every admissible choice fails. [Finite-search proof](ReviewLogic.lean)
+4. **Preserve the disposition.** Keep the evidence for dismissed candidates, changed interpretations and older editions. Date the next review and reopen affected cases when sources change. [Edition monitoring](MONITOR.md) · [Fillable review brief](reviewer-brief.pdf)
+
+## Beyond the pilot
+
+A tonne of CO₂e can enter an emissions inventory, an investor disclosure and an impact report. Whether the same number travels across all three depends on whose activities it covers, when they occurred and what each receiving standard asks. Start with the [visual guide to the landscape](LANDSCAPE.md). It sets out the stakes, a four-week research scope, and what evidence would justify raising an apparent discrepancy with a standard setter. The [research register](RESEARCH.md) also identifies a connected financial-reporting question under IAS 36.
+
+## Reproduce
+
+With Python 3, Make and the Lean version in [lean-toolchain](lean-toolchain), run these commands from the repository root.
+
+```sh
+make check
+sh examples/scope3/run.sh
+python3 tools/overview.py --check
+python3 examples/inventory/handoff.py --check
+```
+
+[Public verification workflow](.github/workflows/review.yml) · [Figure generator](tools/overview.py) · [Film generator and typography notices](media/scope3-review-transcript.md)
+
+## License
+
+Apache License 2.0 covers the project’s original public work. IFRS Foundation, GHG Protocol and other linked publications retain their own terms. This is an independent research project. [License](LICENSE) · [Attribution and distribution scope](NOTICE.md)

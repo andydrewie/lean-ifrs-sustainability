@@ -1,0 +1,42 @@
+{
+  "documents": {
+    "s1-issued": {
+      "paragraphs": {
+        "IFRS-S1_17": "61971fd6cc72ca9268c0965101838461934406a00187b6bff072969e40e9c6be",
+        "IFRS-S1_70": "ba28c9c8c68c1d65e0d4c740f324ca328ca5897464010dd2bf9ba8c65c2f37f4",
+        "IFRS-S1_B25": "cabb774f9a41c773ee31075ca6f3fff198e92ced124e5e4a365a35d6b10c90f4",
+        "IFRS-S1_E1": "7dc877b10f0a7c0603980f8ec2129a8ee343fd701d83c0dfa3ca1f3fe4aec2c5"
+      },
+      "status": "read"
+    },
+    "s2-issued": {
+      "paragraphs": {
+        "IFRS-S2_29__IFRS-S2_29_a_i_3": "c78222df11bf104c809a002ff1730ce49f3f61987a9db9c9fcb6710dd1230748",
+        "IFRS-S2_B57": "9972f0562a87b3041f3a9c6349656f529d7531fb6633e6d17d8a4565cc84df5d",
+        "IFRS-S2_C1": "75475f44240e8c3d724a1cca61dcaccc025a68f30722472a30b355a57f14c9ad",
+        "IFRS-S2_C2": "531c345540d1055948829af311bc897f32805952bb57649f0f1f4222ac32d5c9",
+        "IFRS-S2_C3": "968050ee0e4951a855c16332d1fdb7978b586e68607f0d560b73e5b83a761f86",
+        "IFRS-S2_C4": "d6e78650a77b21707b2de4a868a22fc14622f7cc3aa426365f516f4a3217d422",
+        "IFRS-S2_C5": "94b3737407ae4d620ad61a40ae89911fec89c2dacb892e1870416bd6cf5df776",
+        "ISSB-S2-2025-1_C1A": "ba46c3c08d245667d894eb4bdbf4b1bc9726a8f075d509428a37cd34f42f5c5c",
+        "ISSB-S2-2025-1_C1B": "31fce3ef1753b2fcfaa922d130647d8f4dadaad60cc82d6dbef2c7742129746d",
+        "ISSB-S2-2025-1_C6": "adbd38f84487ab0d4f3aa7c3ce9b271ce4c3a3545234d357184fb53c8dab5425"
+      },
+      "status": "read"
+    },
+    "s2-required": {
+      "paragraphs": {
+        "IFRS-S2_29__IFRS-S2_29_a_i_3": "c78222df11bf104c809a002ff1730ce49f3f61987a9db9c9fcb6710dd1230748",
+        "IFRS-S2_B57": "9972f0562a87b3041f3a9c6349656f529d7531fb6633e6d17d8a4565cc84df5d",
+        "IFRS-S2_C1": "75475f44240e8c3d724a1cca61dcaccc025a68f30722472a30b355a57f14c9ad",
+        "IFRS-S2_C2": "531c345540d1055948829af311bc897f32805952bb57649f0f1f4222ac32d5c9",
+        "IFRS-S2_C3": "968050ee0e4951a855c16332d1fdb7978b586e68607f0d560b73e5b83a761f86",
+        "IFRS-S2_C4": "80666656c905acd3efabaaaa4c9cc5958b0aa2068f420356ece3270571f3d04d",
+        "IFRS-S2_C5": "94b3737407ae4d620ad61a40ae89911fec89c2dacb892e1870416bd6cf5df776"
+      },
+      "status": "read"
+    }
+  },
+  "format": 1,
+  "observed_on": "2026-12-11"
+}
