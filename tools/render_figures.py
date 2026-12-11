@@ -50,14 +50,18 @@ def check(svg, png):
 
 def render(source, svg, directory):
     raw = directory / "figure.png"
-    subprocess.run(
+    result = subprocess.run(
         [
             "inkscape", str(source), "--export-area-page", "--export-type=png",
             f"--export-filename={raw}", f"--export-width={WIDTH}", "--export-background=white",
             "--export-background-opacity=1", "--export-png-color-mode=RGB_8",
         ],
-        check=True, env={**os.environ, "INKSCAPE_PROFILE_DIR": str(directory / "profile")},
+        capture_output=True, text=True,
+        env={**os.environ, "INKSCAPE_PROFILE_DIR": str(directory / "profile"),
+             "XDG_CACHE_HOME": str(directory / "cache")},
     )
+    if result.returncode:
+        raise ValueError(f"Inkscape exited {result.returncode}: {result.stderr.strip()}")
     raster = raw.read_bytes()
     validate_raster(raster)
     return raster[:-len(END)] + provenance(svg, raster) + END
@@ -82,7 +86,7 @@ def main():
                 if not png.is_file() or png.read_bytes() != data:
                     png.write_bytes(data)
             print(f"{'Verified' if args.check else 'Rendered'} {png.relative_to(ROOT)}")
-        except (OSError, ValueError, struct.error, subprocess.CalledProcessError) as exc:
+        except (OSError, ValueError, struct.error) as exc:
             print(f"{png.relative_to(ROOT)}: {exc}", file=sys.stderr)
             failed = True
     return int(failed)
