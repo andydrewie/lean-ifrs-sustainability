@@ -1,8 +1,17 @@
-# Sustainability reporting review index
+# Lean for sustainability reporting
 
-This independent index gives reviewers a reporting question, the facts of a fictional case and links to the publisher’s standards. Start with the official paragraphs and record your own conclusion in the [finding template](.github/ISSUE_TEMPLATE/source-review.md).
+This independent project studies how IFRS S1 and S2 requirements interact. The public index takes you from a map of both Standards to one reporting question. A reviewer can examine the official paragraphs, identify a missing premise and record a conclusion before seeing anyone else’s analysis. **Independent practitioner review is pending.**
 
-## Review 01 · Scope 3 across two reporting years
+**Start here:** [Download the two-page fillable reviewer brief](reviewer-brief.pdf) · [Browse the S1/S2 paragraph map](COVERAGE.md) · [Open the finding template](.github/ISSUE_TEMPLATE/source-review.md)
+
+```mermaid
+flowchart LR
+    M["June 2023 S1 and S2 map"] --> P["Official paragraph"]
+    P --> Q["2026 report: current and comparative"]
+    Q --> R["Record your reading and one changed fact"]
+```
+
+## Worked Example 01 · Scope 3 across two reporting years
 
 **A manufacturer used the Scope 3 transition relief in its first report. In its next report, how should it treat the current-year amount and the prior-year comparative?**
 
@@ -27,3 +36,11 @@ Independent practitioner review is pending. Use the template to record a conclus
 The publisher links support a review of the reporting question and the edition dates. The separate implementation, its proofs and its outputs are held outside this index pending a distribution decision. For reviewers who already have authorized access, the implementation baseline is tag `v0.2.1`, commit `08727d343bc466c44232ed7091e6a31646ab56e9`. Compare `git rev-parse HEAD` in that checkout with the full identifier before following its verification instructions. Record any implementation check separately from your reading of the standards.
 
 The IFRS Foundation publishes the authoritative material and its reuse terms. This index supplies original scenario facts, reviewer prompts and references. [IFRS Foundation website terms](https://www.ifrs.org/legal/terms-and-conditions/) · [Sustainability licensing and permissions](https://www.ifrs.org/products-and-services/sustainability-products-and-services/ifrs-sustainability-licensing/)
+
+## What is checked here?
+
+The public Lean checker takes a list of possible choices and two independently supplied tests. It checks whether a choice satisfies both. To rule out every possible choice, the list must be exhaustive. The public theorem verifies that general method. A reporting-specific conclusion also needs an interpretation that a practitioner can challenge. [Generic Lean checker and proof](ReviewLogic.lean)
+
+Public CI runs `make check` on a clean checkout with the pinned Lean version. It compiles that generic proof and checks the source references, baseline identifier, review form and coverage map. The full Scope 3 Lean audit uses a separate checkout. [Public workflow](.github/workflows/review.yml) · [Next research question and source roles](RESEARCH.md)
+
+The public pack’s original content and tools use Apache License 2.0. [License](LICENSE) · [Attribution and scope](NOTICE.md)

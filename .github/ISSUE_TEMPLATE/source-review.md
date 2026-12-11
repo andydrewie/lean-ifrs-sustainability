@@ -33,5 +33,6 @@ title: "[Review 01] "
 **Optional implementation check for reviewers with authorized access**  
 [If performed, record the exact commit, the check performed and its observed result. Keep any restricted source or output within its authorized location.]
 
-**Requested next step**  
+## Resolution requested
+
 [Record the correction, clarification or further review you recommend.]
