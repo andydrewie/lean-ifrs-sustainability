@@ -4,6 +4,7 @@ import argparse
 from base64 import b64encode
 from functools import partial
 from html import escape
+import re
 from pathlib import Path
 
 from check_coverage import GROUPS, PUBLISHER, group_locations, navigation
@@ -44,8 +45,8 @@ def issuer_link(standard, locator):
     return f"{PUBLISHER}/issb{standard.lower()}.html#IFRS-{standard}_{locator}"
 
 
-def project_link(path, label, fragment="", style="", *, standalone=False):
-    ref = RELEASE_TAG if standalone else "main"
+def project_link(path, label, fragment="", style="", *, standalone=False, release_tag=RELEASE_TAG):
+    ref = release_tag if standalone else "main"
     live = f"{REPO}/blob/{ref}/{path}{fragment}"
     if standalone:
         return f'<a class="{style}" href="{live}">{escape(label)}</a>'
@@ -259,9 +260,9 @@ applySearch();
 """
 
 
-def render(*, standalone=False):
+def render(*, standalone=False, release_tag=RELEASE_TAG):
     navigation()  # Verify the source register before linking its locations.
-    link = partial(project_link, standalone=standalone)
+    link = partial(project_link, standalone=standalone, release_tag=release_tag)
     readme = link("README.md", "Project overview")
     brief = link("examples/scope3/evidence.md", "Read the case evidence", "#scope3-case", "primary")
     paired = link("examples/scope3/README.md", "Compare the two reports", style="utility")
@@ -280,7 +281,7 @@ def render(*, standalone=False):
         player_paths = (f'data-local="{video}" data-hosted="{RAW}/media/{video_name}" '
                         f'data-hosted-poster="{RAW}/media/{poster_name}"')
         watch = link(f"media/{video_name}", "Open MP4").replace(f"{REPO}/blob/main/", f"{RAW}/")
-    repository_href = f"{REPO}/tree/{RELEASE_TAG}" if standalone else REPO
+    repository_href = f"{REPO}/tree/{release_tag}" if standalone else REPO
     case_links = [
         ("S2", "29__IFRS-S2_29_a_i_3", "S2 29(a)(i)(3) · Scope 3 metric"),
         ("S1", "70", "S1 70 · Comparative information"),
@@ -334,8 +335,11 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="check the repository HTML without writing")
     mode.add_argument("--standalone", type=Path, metavar="FILE", help="write release HTML with embedded media")
+    parser.add_argument("--release-tag", default=RELEASE_TAG, help="tag used in portable document links")
     args = parser.parse_args()
-    data = render(standalone=args.standalone is not None).encode("utf-8")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.release_tag):
+        parser.error("release tag must use letters, digits, dots, underscores or dashes")
+    data = render(standalone=args.standalone is not None, release_tag=args.release_tag).encode("utf-8")
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_bytes() != data:
             raise SystemExit("Explorer drift detected. Run python3 tools/explorer.py")
