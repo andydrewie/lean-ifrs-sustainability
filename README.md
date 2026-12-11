@@ -31,7 +31,7 @@ For this question, assume the Scope 3 amount is material, a measurement is pract
 
 ## Record an independent finding
 
-Independent practitioner review is pending. Use the template to record a conclusion for each figure. Include the report year, the year the emissions relate to, the paragraph and edition supporting your reading, and any missing fact that would change it. You can use the template as an issue or complete a copy in your own notes. [Open the finding template](.github/ISSUE_TEMPLATE/source-review.md)
+**Compare two choices in the same 2026 report.** First, present the 2026 amount and omit the 2025 comparative. Then omit both amounts. Keep every other fact fixed. Does your conclusion change? Identify which paragraph, premise or interpretation explains the difference. Record the report year and emissions year separately. [File a finding on GitHub](https://github.com/andydrewie/lean-ifrs-sustainability/issues/new?template=source-review.md) · [Fillable brief](reviewer-brief.pdf)
 
 The publisher links support a review of the reporting question and the edition dates. The separate implementation, its proofs and its outputs are held outside this index pending a distribution decision. For reviewers who already have authorized access, the implementation baseline is tag `v0.2.1`, commit `08727d343bc466c44232ed7091e6a31646ab56e9`. Compare `git rev-parse HEAD` in that checkout with the full identifier before following its verification instructions. Record any implementation check separately from your reading of the standards.
 

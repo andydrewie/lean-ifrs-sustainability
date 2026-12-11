@@ -6,6 +6,8 @@ title: "[Review 01] "
 
 ## Finding
 
+Reference case: Worked Example 01, full implementation audit `v0.2.1` at `08727d343bc466c44232ed7091e6a31646ab56e9`. Record the public index commit or permalink you consulted and indicate whether you inspected the implementation.
+
 **Question or proposed correction**  
 [Summarize in one sentence.]
 
